@@ -1,0 +1,102 @@
+import { useState } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
+
+const questions = [
+  {
+    q: "데이트에서 가장 중요한 것은?",
+    options: ["재미", "안정감", "설렘", "깊은 대화"]
+  },
+  {
+    q: "연락 스타일은?",
+    options: ["자주 연락", "필요할 때만", "감정 따라", "깊은 이야기 위주"]
+  },
+  {
+    q: "갈등이 생기면?",
+    options: ["바로 해결", "시간 두고", "감정 폭발", "논리적으로 대화"]
+  },
+  {
+    q: "이상적인 데이트는?",
+    options: ["활동적인", "편안한", "로맨틱한", "의미 있는 경험"]
+  },
+  {
+    q: "사랑을 표현하는 방식은?",
+    options: ["행동", "지속적인 존재감", "감정 표현", "대화"]
+  }
+];
+
+export default function LoveStyleApp() {
+  const [step, setStep] = useState(0);
+  const [answers, setAnswers] = useState([]);
+
+  const handleAnswer = (index) => {
+    setAnswers([...answers, index]);
+    setStep(step + 1);
+  };
+
+  const getResult = () => {
+    const sum = answers.reduce((a, b) => a + b, 0);
+    if (sum <= 3) return "활동형 연애 스타일";
+    if (sum <= 6) return "안정형 연애 스타일";
+    if (sum <= 9) return "감정형 연애 스타일";
+    return "이성형 연애 스타일";
+  };
+
+  const getMatch = (style) => {
+    switch (style) {
+      case "활동형 연애 스타일":
+        return "함께 즐기는 것을 좋아하는 외향형";
+      case "안정형 연애 스타일":
+        return "배려심 깊고 꾸준한 스타일";
+      case "감정형 연애 스타일":
+        return "감정을 잘 표현하는 사람";
+      case "이성형 연애 스타일":
+        return "논리적이고 대화 잘하는 사람";
+      default:
+        return "";
+    }
+  };
+
+  if (step >= questions.length) {
+    const result = getResult();
+    return (
+      <div className="flex items-center justify-center h-screen bg-gray-100">
+        <Card className="p-6 text-center shadow-xl rounded-2xl">
+          <CardContent>
+            <h2 className="text-2xl font-bold mb-4">당신의 연애 스타일</h2>
+            <p className="text-xl mb-4">{result}</p>
+            <h3 className="text-lg font-semibold">잘 맞는 스타일</h3>
+            <p>{getMatch(result)}</p>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex items-center justify-center h-screen bg-gradient-to-r from-pink-200 to-purple-200">
+      <motion.div
+        key={step}
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+      >
+        <Card className="p-6 shadow-xl rounded-2xl w-[320px]">
+          <CardContent>
+            <h2 className="text-lg font-bold mb-4">
+              {questions[step].q}
+            </h2>
+            <div className="flex flex-col gap-2">
+              {questions[step].options.map((opt, i) => (
+                <Button key={i} onClick={() => handleAnswer(i)}>
+                  {opt}
+                </Button>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      </motion.div>
+    </div>
+  );
+}
